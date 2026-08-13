@@ -1,5 +1,7 @@
 # Normalize text files in this repository.
 * text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
 
 # Project text files.
 *.md text eol=lf
@@ -8,6 +10,12 @@
 *.sql text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=lf
+*.svg text eol=lf
 
 # Standard no-extension project text files.
 LICENSE text eol=lf

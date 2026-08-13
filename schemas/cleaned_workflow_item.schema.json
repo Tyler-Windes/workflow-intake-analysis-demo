@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow-intake.example/schemas/cleaned_workflow_item.schema.json",
+  "title": "Cleaned Workflow Intake Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_id",
+    "source",
+    "submitted_date",
+    "request_type",
+    "description",
+    "reported_priority",
+    "normalized_priority",
+    "assigned_team",
+    "status",
+    "resolution_notes",
+    "customer_impact",
+    "system_area",
+    "duplicate_of",
+    "missing_info_flag"
+  ],
+  "properties": {
+    "item_id": {"type": "string", "pattern": "^WF-[0-9]{3}$"},
+    "source": {"type": "string", "enum": ["email", "form", "chat", "api", "Needs Review"]},
+    "submitted_date": {"type": "string", "format": "date"},
+    "request_type": {
+      "type": "string",
+      "enum": ["Access Issue", "Data Quality Issue", "Process Exception", "Reporting Request", "System Error", "Other"]
+    },
+    "description": {"type": "string", "minLength": 5},
+    "reported_priority": {"type": "string", "minLength": 1},
+    "normalized_priority": {"type": "string", "enum": ["High", "Medium", "Low", "Needs Review"]},
+    "assigned_team": {"type": "string"},
+    "status": {"type": "string", "enum": ["Open", "In Progress", "Closed", "Needs Review"]},
+    "resolution_notes": {"type": "string"},
+    "customer_impact": {"type": "string", "enum": ["High", "Medium", "Low", "Needs Review"]},
+    "system_area": {"type": "string", "enum": ["CRM", "Data Quality", "Identity", "Integration", "Reporting", "Workflow", "Needs Review"]},
+    "duplicate_of": {"type": "string", "pattern": "^$|^WF-[0-9]{3}$"},
+    "missing_info_flag": {"type": ["boolean", "null"]}
+  }
+}

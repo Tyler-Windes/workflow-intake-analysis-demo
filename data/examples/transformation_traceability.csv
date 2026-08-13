@@ -1,0 +1,421 @@
+item_id,source_locator,input_row,field,original_value,normalized_value,transformation_rule_id,validation_rule_ids,finding_ids,finding_event_provenance,finding,output_record_identity
+WF-001,csv:row:2,2,item_id,WF-001,WF-001,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,source,email,email,NORM-SOURCE,,,,,WF-001
+WF-001,csv:row:2,2,submitted_date,2026-05-01,2026-05-01,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,request_type,Access Issue,Access Issue,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,description,User cannot access reporting folder,User cannot access reporting folder,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,reported_priority,High,High,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-001
+WF-001,csv:row:2,2,assigned_team,Support,Support,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,status,In Progress,In Progress,NORM-STATUS,,,,,WF-001
+WF-001,csv:row:2,2,resolution_notes,,,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-001
+WF-001,csv:row:2,2,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-001
+WF-001,csv:row:2,2,duplicate_of,,,COPY-TRIM,,,,,WF-001
+WF-001,csv:row:2,2,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-001
+WF-002,csv:row:3,3,item_id,WF-002,WF-002,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,source,form,form,NORM-SOURCE,,,,,WF-002
+WF-002,csv:row:3,3,submitted_date,2026-05-01,2026-05-01,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,description,Duplicate customer records appearing in weekly export,Duplicate customer records appearing in weekly export,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,reported_priority,urgent,urgent,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,normalized_priority,urgent,High,NORM-PRIORITY,,,,,WF-002
+WF-002,csv:row:3,3,assigned_team,Data,Data,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,status,Open,Open,NORM-STATUS,,,,,WF-002
+WF-002,csv:row:3,3,resolution_notes,,,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-002
+WF-002,csv:row:3,3,system_area,CRM,CRM,NORM-SYSTEM-AREA,,,,,WF-002
+WF-002,csv:row:3,3,duplicate_of,,,COPY-TRIM,,,,,WF-002
+WF-002,csv:row:3,3,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-002
+WF-003,csv:row:4,4,item_id,WF-003,WF-003,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,source,chat,chat,NORM-SOURCE,,,,,WF-003
+WF-003,csv:row:4,4,submitted_date,2026-05-02,2026-05-02,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,description,Need revised dashboard filter for regional summary,Need revised dashboard filter for regional summary,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,reported_priority,med,med,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,normalized_priority,med,Medium,NORM-PRIORITY,,,,,WF-003
+WF-003,csv:row:4,4,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,status,Open,Open,NORM-STATUS,,,,,WF-003
+WF-003,csv:row:4,4,resolution_notes,,,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-003
+WF-003,csv:row:4,4,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-003
+WF-003,csv:row:4,4,duplicate_of,,,COPY-TRIM,,,,,WF-003
+WF-003,csv:row:4,4,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-003
+WF-004,csv:row:5,5,item_id,WF-004,WF-004,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,source,api,api,NORM-SOURCE,,,,,WF-004
+WF-004,csv:row:5,5,submitted_date,2026-05-02,2026-05-02,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,request_type,System Error,System Error,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,description,Automated import failed overnight,Automated import failed overnight,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,reported_priority,P1,P1,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,normalized_priority,P1,High,NORM-PRIORITY,,,,,WF-004
+WF-004,csv:row:5,5,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,status,In Progress,In Progress,NORM-STATUS,,,,,WF-004
+WF-004,csv:row:5,5,resolution_notes,,,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-004
+WF-004,csv:row:5,5,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-004
+WF-004,csv:row:5,5,duplicate_of,,,COPY-TRIM,,,,,WF-004
+WF-004,csv:row:5,5,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-004
+WF-005,csv:row:6,6,item_id,WF-005,WF-005,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,source,email,email,NORM-SOURCE,,,,,WF-005
+WF-005,csv:row:6,6,submitted_date,2026-05-03,2026-05-03,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,request_type,Process Exception,Process Exception,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,description,Approval step skipped for one submitted request,Approval step skipped for one submitted request,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-005
+WF-005,csv:row:6,6,assigned_team,,,COPY-TRIM,OWNERSHIP-REQUIRED,FIND-B61D7038C0F8C6FEF0ACDBB46979CFF27BE3FE6487610AFEAAD8D1E496071B87,FIND-B61D7038C0F8C6FEF0ACDBB46979CFF27BE3FE6487610AFEAAD8D1E496071B87@validation,Open or in-progress work requires an assigned team,WF-005
+WF-005,csv:row:6,6,status,Open,Open,NORM-STATUS,,,,,WF-005
+WF-005,csv:row:6,6,resolution_notes,,,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-005
+WF-005,csv:row:6,6,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-005
+WF-005,csv:row:6,6,duplicate_of,,,COPY-TRIM,,,,,WF-005
+WF-005,csv:row:6,6,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-56CEBA0FA2B8FB1D08FC8E6E9BAC28657A21B5E3C54C4DBA4BCFCCAE10EA54D5,FIND-56CEBA0FA2B8FB1D08FC8E6E9BAC28657A21B5E3C54C4DBA4BCFCCAE10EA54D5@validation,Record is explicitly marked as missing information,WF-005
+WF-006,csv:row:7,7,item_id,WF-006,WF-006,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,source,form,form,NORM-SOURCE,,,,,WF-006
+WF-006,csv:row:7,7,submitted_date,2026-05-04,2026-05-04,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,description,Customer impact field missing from several records,Customer impact field missing from several records,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,reported_priority,low,low,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,normalized_priority,low,Low,NORM-PRIORITY,,,,,WF-006
+WF-006,csv:row:7,7,assigned_team,Data,Data,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,status,Open,Open,NORM-STATUS,,,,,WF-006
+WF-006,csv:row:7,7,resolution_notes,,,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-006
+WF-006,csv:row:7,7,system_area,CRM,CRM,NORM-SYSTEM-AREA,,,,,WF-006
+WF-006,csv:row:7,7,duplicate_of,,,COPY-TRIM,,,,,WF-006
+WF-006,csv:row:7,7,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-3EB4FC2EC552102069FC8A304403B662F33276A27A246C68510CA6078439FF37,FIND-3EB4FC2EC552102069FC8A304403B662F33276A27A246C68510CA6078439FF37@validation,Record is explicitly marked as missing information,WF-006
+WF-007,csv:row:8,8,item_id,WF-007,WF-007,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,source,chat,chat,NORM-SOURCE,,,,,WF-007
+WF-007,csv:row:8,8,submitted_date,2026-05-04,2026-05-04,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,request_type,Access Issue,Access Issue,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,description,Password reset completed,Password reset completed,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,reported_priority,Low,Low,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,normalized_priority,Low,Low,NORM-PRIORITY,,,,,WF-007
+WF-007,csv:row:8,8,assigned_team,Support,Support,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,status,Closed,Closed,NORM-STATUS,,,,,WF-007
+WF-007,csv:row:8,8,resolution_notes,,,COPY-TRIM,CLOSURE-NOTES-REQUIRED,FIND-2937F86178027457DE7D3213D779EAFA34E35AC07ECF98D7813D64B8982B53EF,FIND-2937F86178027457DE7D3213D779EAFA34E35AC07ECF98D7813D64B8982B53EF@validation,Closed work requires resolution notes,WF-007
+WF-007,csv:row:8,8,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-007
+WF-007,csv:row:8,8,system_area,Identity,Identity,NORM-SYSTEM-AREA,,,,,WF-007
+WF-007,csv:row:8,8,duplicate_of,,,COPY-TRIM,,,,,WF-007
+WF-007,csv:row:8,8,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-007
+WF-008,csv:row:9,9,item_id,WF-008,WF-008,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,source,email,email,NORM-SOURCE,,,,,WF-008
+WF-008,csv:row:9,9,submitted_date,2026-05-05,2026-05-05,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,request_type,System Error,System Error,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,description,Duplicate of overnight import failure,Duplicate of overnight import failure,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,reported_priority,High,High,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-008
+WF-008,csv:row:9,9,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,status,Open,Open,NORM-STATUS,,,,,WF-008
+WF-008,csv:row:9,9,resolution_notes,,,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-008
+WF-008,csv:row:9,9,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-008
+WF-008,csv:row:9,9,duplicate_of,WF-004,WF-004,COPY-TRIM,,,,,WF-008
+WF-008,csv:row:9,9,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-008
+WF-009,csv:row:10,10,item_id,WF-009,WF-009,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,source,form,form,NORM-SOURCE,,,,,WF-009
+WF-009,csv:row:10,10,submitted_date,2026-05-06,2026-05-06,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,description,Request for weekly aging report by assigned team,Request for weekly aging report by assigned team,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,reported_priority,medium,medium,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,normalized_priority,medium,Medium,NORM-PRIORITY,,,,,WF-009
+WF-009,csv:row:10,10,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,status,In Progress,In Progress,NORM-STATUS,,,,,WF-009
+WF-009,csv:row:10,10,resolution_notes,,,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-009
+WF-009,csv:row:10,10,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-009
+WF-009,csv:row:10,10,duplicate_of,,,COPY-TRIM,,,,,WF-009
+WF-009,csv:row:10,10,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-009
+WF-010,csv:row:11,11,item_id,WF-010,WF-010,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,source,email,email,NORM-SOURCE,,,,,WF-010
+WF-010,csv:row:11,11,submitted_date,2026-05-06,2026-05-06,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,request_type,Process Exception,Process Exception,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,description,Record moved to closed before process review,Record moved to closed before process review,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,reported_priority,P2,P2,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,normalized_priority,P2,Medium,NORM-PRIORITY,,,,,WF-010
+WF-010,csv:row:11,11,assigned_team,Operations,Operations,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,status,Closed,Closed,NORM-STATUS,,,,,WF-010
+WF-010,csv:row:11,11,resolution_notes,Process owner confirmed closure after review,Process owner confirmed closure after review,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-010
+WF-010,csv:row:11,11,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-010
+WF-010,csv:row:11,11,duplicate_of,,,COPY-TRIM,,,,,WF-010
+WF-010,csv:row:11,11,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-010
+WF-011,csv:row:12,12,item_id,WF-011,WF-011,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,source,chat,chat,NORM-SOURCE,,,,,WF-011
+WF-011,csv:row:12,12,submitted_date,2026-05-07,2026-05-07,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,request_type,Other,Other,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,description,Need help with this thing,Need help with this thing,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,reported_priority,ASAP,ASAP,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,normalized_priority,ASAP,High,NORM-PRIORITY,,,,,WF-011
+WF-011,csv:row:12,12,assigned_team,,,COPY-TRIM,OWNERSHIP-REQUIRED,FIND-5A5CC3C81988FD863BFC564FBC9C69956DA6AD407D1DE7F2959AEF6F39348196,FIND-5A5CC3C81988FD863BFC564FBC9C69956DA6AD407D1DE7F2959AEF6F39348196@validation,Open or in-progress work requires an assigned team,WF-011
+WF-011,csv:row:12,12,status,Open,Open,NORM-STATUS,,,,,WF-011
+WF-011,csv:row:12,12,resolution_notes,,,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-011
+WF-011,csv:row:12,12,system_area,Unknown,Needs Review,NORM-SYSTEM-AREA,SYSTEM-CONTROL,FIND-BE4704DBA133528544E1054D5D07322974B745EA7294D4D9EC411728FA73BB95,FIND-BE4704DBA133528544E1054D5D07322974B745EA7294D4D9EC411728FA73BB95@normalization | FIND-BE4704DBA133528544E1054D5D07322974B745EA7294D4D9EC411728FA73BB95@validation,System area is missing or not recognized,WF-011
+WF-011,csv:row:12,12,duplicate_of,,,COPY-TRIM,,,,,WF-011
+WF-011,csv:row:12,12,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-95A3947F1C1BCEA433177D1702213E901A18889BA0D47AF424C508E9D2400B67,FIND-95A3947F1C1BCEA433177D1702213E901A18889BA0D47AF424C508E9D2400B67@validation,Record is explicitly marked as missing information,WF-011
+WF-012,csv:row:13,13,item_id,WF-012,WF-012,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,source,api,api,NORM-SOURCE,,,,,WF-012
+WF-012,csv:row:13,13,submitted_date,2026-05-07,2026-05-07,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,request_type,System Error,System Error,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,description,API returned timeout during nightly sync,API returned timeout during nightly sync,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,reported_priority,P1,P1,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,normalized_priority,P1,High,NORM-PRIORITY,,,,,WF-012
+WF-012,csv:row:13,13,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,status,In Progress,In Progress,NORM-STATUS,,,,,WF-012
+WF-012,csv:row:13,13,resolution_notes,,,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-012
+WF-012,csv:row:13,13,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-012
+WF-012,csv:row:13,13,duplicate_of,,,COPY-TRIM,,,,,WF-012
+WF-012,csv:row:13,13,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-012
+WF-013,csv:row:14,14,item_id,WF-013,WF-013,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,source,email,email,NORM-SOURCE,,,,,WF-013
+WF-013,csv:row:14,14,submitted_date,2026-05-08,2026-05-08,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,description,Several records contain inconsistent system area labels,Several records contain inconsistent system area labels,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,reported_priority,High,High,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-013
+WF-013,csv:row:14,14,assigned_team,Data,Data,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,status,Open,Open,NORM-STATUS,,,,,WF-013
+WF-013,csv:row:14,14,resolution_notes,,,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-013
+WF-013,csv:row:14,14,system_area,Data Quality,Data Quality,NORM-SYSTEM-AREA,,,,,WF-013
+WF-013,csv:row:14,14,duplicate_of,,,COPY-TRIM,,,,,WF-013
+WF-013,csv:row:14,14,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-013
+WF-014,csv:row:15,15,item_id,WF-014,WF-014,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,source,form,form,NORM-SOURCE,,,,,WF-014
+WF-014,csv:row:15,15,submitted_date,2026-05-08,2026-05-08,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,request_type,Access Issue,Access Issue,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,description,New analyst needs dashboard access,New analyst needs dashboard access,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-014
+WF-014,csv:row:15,15,assigned_team,Support,Support,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,status,Closed,Closed,NORM-STATUS,,,,,WF-014
+WF-014,csv:row:15,15,resolution_notes,Access granted after manager approval,Access granted after manager approval,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-014
+WF-014,csv:row:15,15,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-014
+WF-014,csv:row:15,15,duplicate_of,,,COPY-TRIM,,,,,WF-014
+WF-014,csv:row:15,15,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-014
+WF-015,csv:row:16,16,item_id,WF-015,WF-015,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,source,chat,chat,NORM-SOURCE,,,,,WF-015
+WF-015,csv:row:16,16,submitted_date,2026-05-09,2026-05-09,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,description,Need KPI summary by source channel,Need KPI summary by source channel,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,reported_priority,med,med,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,normalized_priority,med,Medium,NORM-PRIORITY,,,,,WF-015
+WF-015,csv:row:16,16,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,status,Open,Open,NORM-STATUS,,,,,WF-015
+WF-015,csv:row:16,16,resolution_notes,,,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-015
+WF-015,csv:row:16,16,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-015
+WF-015,csv:row:16,16,duplicate_of,,,COPY-TRIM,,,,,WF-015
+WF-015,csv:row:16,16,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-015
+WF-016,csv:row:17,17,item_id,WF-016,WF-016,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,source,email,email,NORM-SOURCE,,,,,WF-016
+WF-016,csv:row:17,17,submitted_date,2026-05-09,2026-05-09,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,request_type,Process Exception,Process Exception,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,description,Escalation path unclear for duplicate requests,Escalation path unclear for duplicate requests,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,reported_priority,High,High,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-016
+WF-016,csv:row:17,17,assigned_team,Operations,Operations,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,status,In Progress,In Progress,NORM-STATUS,,,,,WF-016
+WF-016,csv:row:17,17,resolution_notes,,,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-016
+WF-016,csv:row:17,17,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-016
+WF-016,csv:row:17,17,duplicate_of,,,COPY-TRIM,,,,,WF-016
+WF-016,csv:row:17,17,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-016
+WF-017,csv:row:18,18,item_id,WF-017,WF-017,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,source,form,form,NORM-SOURCE,,,,,WF-017
+WF-017,csv:row:18,18,submitted_date,2026-05-10,2026-05-10,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,description,Closed records missing resolution notes,Closed records missing resolution notes,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,reported_priority,P2,P2,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,normalized_priority,P2,Medium,NORM-PRIORITY,,,,,WF-017
+WF-017,csv:row:18,18,assigned_team,Data,Data,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,status,Open,Open,NORM-STATUS,,,,,WF-017
+WF-017,csv:row:18,18,resolution_notes,,,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-017
+WF-017,csv:row:18,18,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-017
+WF-017,csv:row:18,18,duplicate_of,,,COPY-TRIM,,,,,WF-017
+WF-017,csv:row:18,18,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-017
+WF-018,csv:row:19,19,item_id,WF-018,WF-018,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,source,api,api,NORM-SOURCE,,,,,WF-018
+WF-018,csv:row:19,19,submitted_date,2026-05-10,2026-05-10,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,request_type,System Error,System Error,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,description,Webhook event generated incomplete payload,Webhook event generated incomplete payload,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,reported_priority,urgent,urgent,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,normalized_priority,urgent,High,NORM-PRIORITY,,,,,WF-018
+WF-018,csv:row:19,19,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,status,Open,Open,NORM-STATUS,,,,,WF-018
+WF-018,csv:row:19,19,resolution_notes,,,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-018
+WF-018,csv:row:19,19,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-018
+WF-018,csv:row:19,19,duplicate_of,,,COPY-TRIM,,,,,WF-018
+WF-018,csv:row:19,19,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-75B83CC1C08DE7984BCA16C1B6DD29FEA08B9479F7AE2F20F2BD59DE324CA400,FIND-75B83CC1C08DE7984BCA16C1B6DD29FEA08B9479F7AE2F20F2BD59DE324CA400@validation,Record is explicitly marked as missing information,WF-018
+WF-019,csv:row:20,20,item_id,WF-019,WF-019,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,source,email,email,NORM-SOURCE,,,,,WF-019
+WF-019,csv:row:20,20,submitted_date,2026-05-11,2026-05-11,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,request_type,Access Issue,Access Issue,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,description,User reports intermittent authentication issue,User reports intermittent authentication issue,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-019
+WF-019,csv:row:20,20,assigned_team,,,COPY-TRIM,OWNERSHIP-REQUIRED,FIND-E1A033FA1B55933A929C695F59AAFAC6F54872B8C5F08846ED1C8ECFACFD0E68,FIND-E1A033FA1B55933A929C695F59AAFAC6F54872B8C5F08846ED1C8ECFACFD0E68@validation,Open or in-progress work requires an assigned team,WF-019
+WF-019,csv:row:20,20,status,In Progress,In Progress,NORM-STATUS,,,,,WF-019
+WF-019,csv:row:20,20,resolution_notes,,,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-019
+WF-019,csv:row:20,20,system_area,Identity,Identity,NORM-SYSTEM-AREA,,,,,WF-019
+WF-019,csv:row:20,20,duplicate_of,,,COPY-TRIM,,,,,WF-019
+WF-019,csv:row:20,20,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-662541E7FEE2CC435DA13C45F6FB60EC50BA3E877A41924C7C9A8D031A2E5B4D,FIND-662541E7FEE2CC435DA13C45F6FB60EC50BA3E877A41924C7C9A8D031A2E5B4D@validation,Record is explicitly marked as missing information,WF-019
+WF-020,csv:row:21,21,item_id,WF-020,WF-020,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,source,chat,chat,NORM-SOURCE,,,,,WF-020
+WF-020,csv:row:21,21,submitted_date,2026-05-11,2026-05-11,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,description,Need export filtered by unresolved high impact items,Need export filtered by unresolved high impact items,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,reported_priority,Low,Low,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,normalized_priority,Low,Low,NORM-PRIORITY,,,,,WF-020
+WF-020,csv:row:21,21,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,status,Closed,Closed,NORM-STATUS,,,,,WF-020
+WF-020,csv:row:21,21,resolution_notes,Report delivered to requester,Report delivered to requester,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-020
+WF-020,csv:row:21,21,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-020
+WF-020,csv:row:21,21,duplicate_of,,,COPY-TRIM,,,,,WF-020
+WF-020,csv:row:21,21,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-020
+WF-021,csv:row:22,22,item_id,WF-021,WF-021,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,source,form,form,NORM-SOURCE,,,,,WF-021
+WF-021,csv:row:22,22,submitted_date,2026-05-12,2026-05-12,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,request_type,Process Exception,Process Exception,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,description,Manual approval needed for exception queue item,Manual approval needed for exception queue item,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,reported_priority,P3,P3,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,normalized_priority,P3,Low,NORM-PRIORITY,,,,,WF-021
+WF-021,csv:row:22,22,assigned_team,Operations,Operations,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,status,Open,Open,NORM-STATUS,,,,,WF-021
+WF-021,csv:row:22,22,resolution_notes,,,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-021
+WF-021,csv:row:22,22,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-021
+WF-021,csv:row:22,22,duplicate_of,,,COPY-TRIM,,,,,WF-021
+WF-021,csv:row:22,22,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-021
+WF-022,csv:row:23,23,item_id,WF-022,WF-022,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,source,email,email,NORM-SOURCE,,,,,WF-022
+WF-022,csv:row:23,23,submitted_date,2026-05-12,2026-05-12,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,description,Duplicate of missing customer impact field issue,Duplicate of missing customer impact field issue,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-022
+WF-022,csv:row:23,23,assigned_team,Data,Data,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,status,Open,Open,NORM-STATUS,,,,,WF-022
+WF-022,csv:row:23,23,resolution_notes,,,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-022
+WF-022,csv:row:23,23,system_area,CRM,CRM,NORM-SYSTEM-AREA,,,,,WF-022
+WF-022,csv:row:23,23,duplicate_of,WF-006,WF-006,COPY-TRIM,,,,,WF-022
+WF-022,csv:row:23,23,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-022
+WF-023,csv:row:24,24,item_id,WF-023,WF-023,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,source,api,api,NORM-SOURCE,,,,,WF-023
+WF-023,csv:row:24,24,submitted_date,2026-05-13,2026-05-13,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,request_type,System Error,System Error,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,description,Scheduled job completed with warning status,Scheduled job completed with warning status,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-023
+WF-023,csv:row:24,24,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,status,Closed,Closed,NORM-STATUS,,,,,WF-023
+WF-023,csv:row:24,24,resolution_notes,,,COPY-TRIM,CLOSURE-NOTES-REQUIRED,FIND-9DBCB04EC55C3F38DDCE34B3AA177CC03FE48F7557EACAECA2AEE4D5841F2084,FIND-9DBCB04EC55C3F38DDCE34B3AA177CC03FE48F7557EACAECA2AEE4D5841F2084@validation,Closed work requires resolution notes,WF-023
+WF-023,csv:row:24,24,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-023
+WF-023,csv:row:24,24,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-023
+WF-023,csv:row:24,24,duplicate_of,,,COPY-TRIM,,,,,WF-023
+WF-023,csv:row:24,24,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-023
+WF-024,csv:row:25,25,item_id,WF-024,WF-024,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,source,chat,chat,NORM-SOURCE,,,,,WF-024
+WF-024,csv:row:25,25,submitted_date,2026-05-13,2026-05-13,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,request_type,Other,Other,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,description,Please review the attached notes,Please review the attached notes,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,reported_priority,unknown,unknown,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,normalized_priority,unknown,Needs Review,NORM-PRIORITY,PRIORITY-CONTROL,FIND-C553D5703C38B4946D05E7EE658A233F95FFC07B2E8A0B8233E628620259D770,FIND-C553D5703C38B4946D05E7EE658A233F95FFC07B2E8A0B8233E628620259D770@normalization | FIND-C553D5703C38B4946D05E7EE658A233F95FFC07B2E8A0B8233E628620259D770@validation,Priority is missing or not recognized,WF-024
+WF-024,csv:row:25,25,assigned_team,,,COPY-TRIM,OWNERSHIP-REQUIRED,FIND-8BB422222F78C545EE11840544A2189563A3AD4EF60887BB81E0AD73BE08AD21,FIND-8BB422222F78C545EE11840544A2189563A3AD4EF60887BB81E0AD73BE08AD21@validation,Open or in-progress work requires an assigned team,WF-024
+WF-024,csv:row:25,25,status,Open,Open,NORM-STATUS,,,,,WF-024
+WF-024,csv:row:25,25,resolution_notes,,,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-024
+WF-024,csv:row:25,25,system_area,Unknown,Needs Review,NORM-SYSTEM-AREA,SYSTEM-CONTROL,FIND-F39306BCC54E397802F0E1E3DAD40E4C69610B3DC0D9AB1D50D8BAB48EA55EB0,FIND-F39306BCC54E397802F0E1E3DAD40E4C69610B3DC0D9AB1D50D8BAB48EA55EB0@normalization | FIND-F39306BCC54E397802F0E1E3DAD40E4C69610B3DC0D9AB1D50D8BAB48EA55EB0@validation,System area is missing or not recognized,WF-024
+WF-024,csv:row:25,25,duplicate_of,,,COPY-TRIM,,,,,WF-024
+WF-024,csv:row:25,25,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-35C5466F885AF54B2BDC863FDBD941706058AD6C2A50A75A478706F3DFBA7FC0,FIND-35C5466F885AF54B2BDC863FDBD941706058AD6C2A50A75A478706F3DFBA7FC0@validation,Record is explicitly marked as missing information,WF-024
+WF-025,csv:row:26,26,item_id,WF-025,WF-025,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,source,email,email,NORM-SOURCE,,,,,WF-025
+WF-025,csv:row:26,26,submitted_date,2026-05-14,2026-05-14,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,request_type,Access Issue,Access Issue,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,description,Role mismatch prevents user from editing report,Role mismatch prevents user from editing report,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,reported_priority,High,High,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-025
+WF-025,csv:row:26,26,assigned_team,Support,Support,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,status,In Progress,In Progress,NORM-STATUS,,,,,WF-025
+WF-025,csv:row:26,26,resolution_notes,,,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-025
+WF-025,csv:row:26,26,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-025
+WF-025,csv:row:26,26,duplicate_of,,,COPY-TRIM,,,,,WF-025
+WF-025,csv:row:26,26,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-025
+WF-026,csv:row:27,27,item_id,WF-026,WF-026,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,source,form,form,NORM-SOURCE,,,,,WF-026
+WF-026,csv:row:27,27,submitted_date,2026-05-14,2026-05-14,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,description,Add closure documentation completeness metric,Add closure documentation completeness metric,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,reported_priority,Medium,Medium,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,normalized_priority,Medium,Medium,NORM-PRIORITY,,,,,WF-026
+WF-026,csv:row:27,27,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,status,Open,Open,NORM-STATUS,,,,,WF-026
+WF-026,csv:row:27,27,resolution_notes,,,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-026
+WF-026,csv:row:27,27,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-026
+WF-026,csv:row:27,27,duplicate_of,,,COPY-TRIM,,,,,WF-026
+WF-026,csv:row:27,27,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-026
+WF-027,csv:row:28,28,item_id,WF-027,WF-027,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,source,email,email,NORM-SOURCE,,,,,WF-027
+WF-027,csv:row:28,28,submitted_date,2026-05-15,2026-05-15,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,request_type,Data Quality Issue,Data Quality Issue,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,description,Priority field contains multiple nonstandard labels,Priority field contains multiple nonstandard labels,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,reported_priority,P1,P1,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,normalized_priority,P1,High,NORM-PRIORITY,,,,,WF-027
+WF-027,csv:row:28,28,assigned_team,Data,Data,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,status,In Progress,In Progress,NORM-STATUS,,,,,WF-027
+WF-027,csv:row:28,28,resolution_notes,,,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-027
+WF-027,csv:row:28,28,system_area,Data Quality,Data Quality,NORM-SYSTEM-AREA,,,,,WF-027
+WF-027,csv:row:28,28,duplicate_of,,,COPY-TRIM,,,,,WF-027
+WF-027,csv:row:28,28,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-027
+WF-028,csv:row:29,29,item_id,WF-028,WF-028,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,source,api,api,NORM-SOURCE,,,,,WF-028
+WF-028,csv:row:29,29,submitted_date,2026-05-15,2026-05-15,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,request_type,System Error,System Error,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,description,Integration retry generated duplicate item,Integration retry generated duplicate item,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,reported_priority,High,High,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,normalized_priority,High,High,NORM-PRIORITY,,,,,WF-028
+WF-028,csv:row:29,29,assigned_team,Engineering,Engineering,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,status,Open,Open,NORM-STATUS,,,,,WF-028
+WF-028,csv:row:29,29,resolution_notes,,,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,customer_impact,Medium,Medium,NORM-CUSTOMER-IMPACT,,,,,WF-028
+WF-028,csv:row:29,29,system_area,Integration,Integration,NORM-SYSTEM-AREA,,,,,WF-028
+WF-028,csv:row:29,29,duplicate_of,WF-012,WF-012,COPY-TRIM,,,,,WF-028
+WF-028,csv:row:29,29,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-028
+WF-029,csv:row:30,30,item_id,WF-029,WF-029,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,source,chat,chat,NORM-SOURCE,,,,,WF-029
+WF-029,csv:row:30,30,submitted_date,2026-05-16,2026-05-16,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,request_type,Process Exception,Process Exception,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,description,Request skipped normal triage queue,Request skipped normal triage queue,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,reported_priority,urgent,urgent,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,normalized_priority,urgent,High,NORM-PRIORITY,,,,,WF-029
+WF-029,csv:row:30,30,assigned_team,,,COPY-TRIM,OWNERSHIP-REQUIRED,FIND-057512CD78E3CC8D32AFD7DE1F03D5D3855675EC446DE5A3804CBE81DE33BA46,FIND-057512CD78E3CC8D32AFD7DE1F03D5D3855675EC446DE5A3804CBE81DE33BA46@validation,Open or in-progress work requires an assigned team,WF-029
+WF-029,csv:row:30,30,status,Open,Open,NORM-STATUS,,,,,WF-029
+WF-029,csv:row:30,30,resolution_notes,,,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,customer_impact,High,High,NORM-CUSTOMER-IMPACT,,,,,WF-029
+WF-029,csv:row:30,30,system_area,Workflow,Workflow,NORM-SYSTEM-AREA,,,,,WF-029
+WF-029,csv:row:30,30,duplicate_of,,,COPY-TRIM,,,,,WF-029
+WF-029,csv:row:30,30,missing_info_flag,true,true,NORM-BOOLEAN,BOOL-MISSING-INFO,FIND-986DD57096975647CC93D7E76F986CC29E165293E1BE7E4F7EE226C6FC2C8779,FIND-986DD57096975647CC93D7E76F986CC29E165293E1BE7E4F7EE226C6FC2C8779@validation,Record is explicitly marked as missing information,WF-029
+WF-030,csv:row:31,31,item_id,WF-030,WF-030,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,source,form,form,NORM-SOURCE,,,,,WF-030
+WF-030,csv:row:31,31,submitted_date,2026-05-16,2026-05-16,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,request_type,Reporting Request,Reporting Request,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,description,Need monthly summary for workflow exception trends,Need monthly summary for workflow exception trends,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,reported_priority,Low,Low,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,normalized_priority,Low,Low,NORM-PRIORITY,,,,,WF-030
+WF-030,csv:row:31,31,assigned_team,Analytics,Analytics,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,status,Closed,Closed,NORM-STATUS,,,,,WF-030
+WF-030,csv:row:31,31,resolution_notes,Monthly summary created,Monthly summary created,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,customer_impact,Low,Low,NORM-CUSTOMER-IMPACT,,,,,WF-030
+WF-030,csv:row:31,31,system_area,Reporting,Reporting,NORM-SYSTEM-AREA,,,,,WF-030
+WF-030,csv:row:31,31,duplicate_of,,,COPY-TRIM,,,,,WF-030
+WF-030,csv:row:31,31,missing_info_flag,false,false,NORM-BOOLEAN,,,,,WF-030

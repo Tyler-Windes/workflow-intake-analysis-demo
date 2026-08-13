@@ -1,0 +1,30 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local build and runtime residue
+build/
+dist/
+*.egg-info/
+*.sqlite
+*.sqlite3
+
+# Local package/runtime caches
+node_modules/
+.npm/
+reports/runtime/
+data/processed/*
+!data/processed/README.md
+reports/generated/
+
+# Editor and operating-system residue
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

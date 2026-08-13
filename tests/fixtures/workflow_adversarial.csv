@@ -1,0 +1,16 @@
+item_id,source,submitted_date,request_type,description,reported_priority,assigned_team,status,resolution_notes,customer_impact,system_area,duplicate_of,missing_info_flag
+WF-701,fax,2026-08-10,Access Issue,Synthetic unknown source,High,Support,Open,,Medium,Reporting,,false
+WF-702,email,2026-02-30,Access Issue,Synthetic malformed calendar date,High,Support,Open,,Medium,Reporting,,false
+WF-703,email,2026-08-10,Unmapped Request,Synthetic unsupported request type,High,Support,Open,,Medium,Reporting,,false
+WF-704,email,2026-08-10,Access Issue,Synthetic unknown customer impact,High,Support,Open,,Critical,Reporting,,false
+WF-705,email,2026-08-10,Access Issue,Synthetic unknown system area,High,Support,Open,,Medium,Legacy Platform,,false
+WF-706,email,2026-08-10,Access Issue,Synthetic missing boolean,High,Support,Open,,Medium,Reporting,,
+WF-707,email,2026-08-10,Access Issue,Synthetic invalid boolean,High,Support,Open,,Medium,Reporting,,sometimes
+BAD-708,email,2026-08-10,Access Issue,Synthetic malformed item identifier,High,Support,Open,,Medium,Reporting,,false
+WF-709,email,2026-08-10,Access Issue,Synthetic first duplicate identifier,High,Support,Open,,Medium,Reporting,,false
+WF-709,email,2026-08-10,Access Issue,Synthetic second duplicate identifier,High,Support,Open,,Medium,Reporting,,false
+WF-711,email,2026-08-10,Access Issue,Synthetic self reference,High,Support,Open,,Medium,Reporting,WF-711,false
+WF-712,email,2026-08-10,Access Issue,Synthetic missing duplicate target,High,Support,Open,,Medium,Reporting,WF-999,false
+WF-713,email,2026-08-10,Access Issue,Synthetic forward duplicate reference,High,Support,Open,,Medium,Reporting,WF-714,false
+WF-714,email,2026-08-10,Access Issue,Synthetic later duplicate target,High,Support,Open,,Medium,Reporting,,false
+WF-715,email,2026-08-10,Access Issue,,High,Support,Open,,Medium,Reporting,,false

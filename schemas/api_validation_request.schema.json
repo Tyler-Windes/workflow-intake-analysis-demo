@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow-intake.example/schemas/api_validation_request.schema.json",
+  "title": "API Workflow Validation Request",
+  "$defs": {
+    "transport_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id", "source", "submitted_date", "request_type", "description",
+        "reported_priority", "assigned_team", "status", "resolution_notes",
+        "customer_impact", "system_area", "duplicate_of", "missing_info_flag"
+      ],
+      "properties": {
+        "item_id": {"type": "string"},
+        "source": {"type": "string"},
+        "submitted_date": {"type": "string"},
+        "request_type": {"type": "string"},
+        "description": {"type": "string"},
+        "reported_priority": {"type": "string"},
+        "assigned_team": {"type": ["string", "null"]},
+        "status": {"type": "string"},
+        "resolution_notes": {"type": ["string", "null"]},
+        "customer_impact": {"type": "string"},
+        "system_area": {"type": "string"},
+        "duplicate_of": {"type": ["string", "null"]},
+        "missing_info_flag": {"type": ["boolean", "string", "integer", "null"]}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/transport_record"},
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {"$ref": "#/$defs/transport_record"}
+        }
+      }
+    }
+  ]
+}
