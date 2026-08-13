@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow-intake.example/schemas/workflow_item.schema.json",
+  "$comment": "Deprecated compatibility alias. Use the stage-specific schemas documented in schema_and_validation_guide.md.",
+  "$ref": "validated_workflow_item.schema.json"
+}

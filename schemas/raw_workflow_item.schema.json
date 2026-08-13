@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow-intake.example/schemas/raw_workflow_item.schema.json",
+  "title": "Raw Workflow Intake Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_id",
+    "source",
+    "submitted_date",
+    "request_type",
+    "description",
+    "reported_priority",
+    "assigned_team",
+    "status",
+    "resolution_notes",
+    "customer_impact",
+    "system_area",
+    "duplicate_of",
+    "missing_info_flag"
+  ],
+  "properties": {
+    "item_id": {"type": "string", "pattern": "^WF-[0-9]{3}$"},
+    "source": {"type": "string", "enum": ["email", "form", "chat", "api"]},
+    "submitted_date": {"type": "string", "format": "date"},
+    "request_type": {
+      "type": "string",
+      "enum": ["Access Issue", "Data Quality Issue", "Process Exception", "Reporting Request", "System Error", "Other"]
+    },
+    "description": {"type": "string", "minLength": 5},
+    "reported_priority": {"type": "string", "minLength": 1},
+    "assigned_team": {"type": ["string", "null"]},
+    "status": {"type": "string", "minLength": 1},
+    "resolution_notes": {"type": ["string", "null"]},
+    "customer_impact": {"type": "string", "minLength": 1},
+    "system_area": {"type": "string", "minLength": 1},
+    "duplicate_of": {"type": ["string", "null"], "pattern": "^$|^WF-[0-9]{3}$"},
+    "missing_info_flag": {
+      "oneOf": [
+        {"type": "boolean"},
+        {"type": "integer", "enum": [0, 1]},
+        {"type": "string", "pattern": "^(?:[Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee]|[Yy][Ee][Ss]|[Nn][Oo]|1|0)$"},
+        {"type": "null"}
+      ]
+    }
+  }
+}

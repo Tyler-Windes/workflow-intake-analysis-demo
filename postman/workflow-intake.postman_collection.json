@@ -1,0 +1,312 @@
+{
+  "info": {
+    "_postman_id": "56c2c577-223d-44f2-b6a7-48485cc1f001",
+    "name": "Workflow Intake Local Validation API",
+    "description": "Local request and response checks for the workflow-intake validation API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Checks only that the bounded local process is available."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Health is explicitly local', function () { const body = pm.response.json(); pm.expect(body.status).to.eql('ok'); pm.expect(body.service).to.eql('Workflow Intake local validation API'); pm.expect(body.production_ready).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validate valid single record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"WF-901\",\n  \"source\": \"email\",\n  \"submitted_date\": \"2026-08-10\",\n  \"request_type\": \"Access Issue\",\n  \"description\": \"Analyst cannot access the synthetic reporting workspace.\",\n  \"reported_priority\": \"urgent\",\n  \"assigned_team\": \"Support\",\n  \"status\": \"in progress\",\n  \"resolution_notes\": null,\n  \"customer_impact\": \"Medium\",\n  \"system_area\": \"reporting\",\n  \"duplicate_of\": null,\n  \"missing_info_flag\": \"false\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Valid record returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Record is normalized with a native false boolean', function () { const body = pm.response.json(); pm.expect(body.status).to.eql('valid'); pm.expect(body.record.item_id).to.eql('WF-901'); pm.expect(body.record.normalized_priority).to.eql('High'); pm.expect(body.record.missing_info_flag).to.eql(false); pm.expect(body.human_review_required).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid boolean",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"WF-902\",\n  \"source\": \"form\",\n  \"submitted_date\": \"2026-08-10\",\n  \"request_type\": \"Data Quality Issue\",\n  \"description\": \"Synthetic record contains an unknown boolean.\",\n  \"reported_priority\": \"medium\",\n  \"assigned_team\": \"Data\",\n  \"status\": \"open\",\n  \"resolution_notes\": null,\n  \"customer_impact\": \"Medium\",\n  \"system_area\": \"data quality\",\n  \"duplicate_of\": null,\n  \"missing_info_flag\": \"sometimes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid boolean returns 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('Unknown boolean is explicit and never true', function () { const body = pm.response.json(); pm.expect(body.status).to.eql('invalid'); pm.expect(body.error.code).to.eql('VALIDATION_FAILED'); const finding = body.error.findings.find((entry) => entry.rule_id.indexOf('BOOL-') === 0); pm.expect(finding).to.be.an('object'); pm.expect(finding.original_value).to.eql('sometimes'); pm.expect(finding.normalized_value).to.not.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject missing required field",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"WF-903\",\n  \"source\": \"chat\",\n  \"submitted_date\": \"2026-08-10\",\n  \"request_type\": \"Reporting Request\",\n  \"reported_priority\": \"low\",\n  \"assigned_team\": \"Analytics\",\n  \"status\": \"open\",\n  \"resolution_notes\": null,\n  \"customer_impact\": \"Low\",\n  \"system_area\": \"reporting\",\n  \"duplicate_of\": null,\n  \"missing_info_flag\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing field returns 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('Missing description is identified', function () { const body = pm.response.json(); pm.expect(body.error.code).to.eql('REQUEST_SCHEMA_INVALID'); pm.expect(body.error.findings.some((entry) => entry.field === 'description')).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject batch missing duplicate target",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"item_id\": \"WF-904\",\n      \"source\": \"api\",\n      \"submitted_date\": \"2026-08-10\",\n      \"request_type\": \"System Error\",\n      \"description\": \"Synthetic retry refers to an absent workflow item.\",\n      \"reported_priority\": \"high\",\n      \"assigned_team\": \"Engineering\",\n      \"status\": \"open\",\n      \"resolution_notes\": null,\n      \"customer_impact\": \"High\",\n      \"system_area\": \"integration\",\n      \"duplicate_of\": \"WF-999\",\n      \"missing_info_flag\": false\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/batch-validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "batch-validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing duplicate target returns 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('Referential finding is explicit', function () { const body = pm.response.json(); pm.expect(body.error.code).to.eql('BATCH_VALIDATION_FAILED'); pm.expect(body.error.findings.some((entry) => entry.rule_id.indexOf('REF-') === 0)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject unknown source once and retain review record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"WF-905\",\n  \"source\": \"fax\",\n  \"submitted_date\": \"2026-08-10\",\n  \"request_type\": \"Access Issue\",\n  \"description\": \"Synthetic unknown source for canonical finding proof.\",\n  \"reported_priority\": \"high\",\n  \"assigned_team\": \"Support\",\n  \"status\": \"open\",\n  \"resolution_notes\": null,\n  \"customer_impact\": \"Medium\",\n  \"system_area\": \"reporting\",\n  \"duplicate_of\": null,\n  \"missing_info_flag\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unknown source returns 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('Canonical source finding is singular and review record is retained', function () { const body = pm.response.json(); const findings = body.error.findings.filter((entry) => entry.rule_id === 'SOURCE-CONTROL' && entry.finding_class === 'domain'); pm.expect(findings.length).to.eql(1); pm.expect(findings[0].event_count).to.be.at.least(2); pm.expect(body.review_records.length).to.eql(1); pm.expect(body.review_records[0].source_locator).to.eql('api:request'); pm.expect(body.review_records[0].validation_status).to.eql('Invalid'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validate forward-reference batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"item_id\": \"WF-906\",\n      \"source\": \"email\",\n      \"submitted_date\": \"2026-08-10\",\n      \"request_type\": \"Access Issue\",\n      \"description\": \"Synthetic forward duplicate reference.\",\n      \"reported_priority\": \"high\",\n      \"assigned_team\": \"Support\",\n      \"status\": \"open\",\n      \"resolution_notes\": null,\n      \"customer_impact\": \"Medium\",\n      \"system_area\": \"reporting\",\n      \"duplicate_of\": \"WF-907\",\n      \"missing_info_flag\": false\n    },\n    {\n      \"item_id\": \"WF-907\",\n      \"source\": \"email\",\n      \"submitted_date\": \"2026-08-10\",\n      \"request_type\": \"Access Issue\",\n      \"description\": \"Synthetic later duplicate target.\",\n      \"reported_priority\": \"high\",\n      \"assigned_team\": \"Support\",\n      \"status\": \"open\",\n      \"resolution_notes\": null,\n      \"customer_impact\": \"Medium\",\n      \"system_area\": \"reporting\",\n      \"duplicate_of\": null,\n      \"missing_info_flag\": false\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/workflow-items/batch-validate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "workflow-items",
+            "batch-validate"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Forward-reference batch returns 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Forward target resolves independent of row order', function () { const body = pm.response.json(); pm.expect(body.status).to.eql('valid'); pm.expect(body.records.map((record) => record.source_locator)).to.eql(['api:batch:1', 'api:batch:2']); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": []
+}

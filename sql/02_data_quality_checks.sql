@@ -1,31 +1,35 @@
--- Records missing ownership while in progress
-SELECT item_id, status, assigned_team
-FROM workflow_items
-WHERE status = 'In Progress'
-  AND (assigned_team IS NULL OR assigned_team = '');
+-- query: invalid_records
+SELECT 'review_required' AS metric_scope, source_locator, item_id,
+       validation_issue_count, human_review_status
+FROM workflow_intake_staging
+WHERE disposition = 'ReviewRequired'
+ORDER BY input_row, source_locator;
 
--- Closed records missing resolution notes
-SELECT item_id, status, resolution_notes
-FROM workflow_items
+-- query: active_missing_ownership
+SELECT 'all_intake' AS metric_scope, source_locator, item_id, status, assigned_team
+FROM workflow_intake_staging
+WHERE status IN ('Open', 'In Progress')
+  AND (assigned_team IS NULL OR trim(assigned_team) = '')
+ORDER BY input_row, source_locator;
+
+-- query: closed_missing_resolution_notes
+SELECT 'all_intake' AS metric_scope, source_locator, item_id, status, resolution_notes
+FROM workflow_intake_staging
 WHERE status = 'Closed'
-  AND (resolution_notes IS NULL OR resolution_notes = '');
+  AND (resolution_notes IS NULL OR trim(resolution_notes) = '')
+ORDER BY input_row, source_locator;
 
--- Non-standard raw priority values for review
-SELECT item_id, reported_priority, normalized_priority
-FROM workflow_items
-WHERE normalized_priority = 'Needs Review';
+-- query: review_required_records
+SELECT 'review_required' AS metric_scope, source_locator, item_id,
+       normalized_priority, system_area, missing_info_flag, validation_issue_count
+FROM workflow_intake_staging
+WHERE disposition = 'ReviewRequired'
+ORDER BY input_row, source_locator;
 
--- Potential duplicates
-SELECT item_id, duplicate_of, description
-FROM workflow_items
-WHERE duplicate_of IS NOT NULL AND duplicate_of <> '';
-
--- Records marked as missing information
-SELECT item_id, request_type, description, assigned_team
-FROM workflow_items
-WHERE missing_info_flag = TRUE;
-
--- Records with validation issues
-SELECT item_id, validation_issues
-FROM workflow_items
-WHERE validation_issues IS NOT NULL AND validation_issues <> '';
+-- query: finding_counts
+SELECT 'all_intake' AS metric_scope, rule_id, finding_class, severity,
+       COUNT(*) AS canonical_finding_count,
+       SUM(event_count) AS finding_event_count
+FROM validation_findings
+GROUP BY rule_id, finding_class, severity
+ORDER BY rule_id, finding_class, severity;

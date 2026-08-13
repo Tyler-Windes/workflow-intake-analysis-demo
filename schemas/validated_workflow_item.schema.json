@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow-intake.example/schemas/validated_workflow_item.schema.json",
+  "title": "Validated Workflow Intake Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_locator", "item_id", "source", "submitted_date", "request_type",
+    "description", "reported_priority", "normalized_priority", "assigned_team",
+    "status", "resolution_notes", "customer_impact", "system_area", "duplicate_of",
+    "missing_info_flag", "human_review_status", "validation_status",
+    "validation_issue_count", "validation_issues"
+  ],
+  "properties": {
+    "source_locator": {"type": "string", "minLength": 1},
+    "item_id": {"type": "string"},
+    "source": {"type": "string"},
+    "submitted_date": {"type": "string"},
+    "request_type": {"type": "string"},
+    "description": {"type": "string"},
+    "reported_priority": {"type": "string"},
+    "normalized_priority": {"type": "string"},
+    "assigned_team": {"type": "string"},
+    "status": {"type": "string"},
+    "resolution_notes": {"type": "string"},
+    "customer_impact": {"type": "string"},
+    "system_area": {"type": "string"},
+    "duplicate_of": {"type": "string"},
+    "missing_info_flag": {"type": ["boolean", "null"]},
+    "human_review_status": {"type": "string", "enum": ["Required", "NotRequired"]},
+    "validation_status": {"type": "string", "enum": ["Valid", "Invalid"]},
+    "validation_issue_count": {"type": "integer", "minimum": 0},
+    "validation_issues": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"validation_status": {"const": "Valid"}},
+        "required": ["validation_status"]
+      },
+      "then": {
+        "properties": {
+          "item_id": {"pattern": "^WF-[0-9]{3}$"},
+          "source": {"enum": ["email", "form", "chat", "api"]},
+          "submitted_date": {"format": "date"},
+          "request_type": {"enum": ["Access Issue", "Data Quality Issue", "Process Exception", "Reporting Request", "System Error", "Other"]},
+          "description": {"minLength": 5},
+          "reported_priority": {"minLength": 1},
+          "normalized_priority": {"enum": ["High", "Medium", "Low"]},
+          "status": {"enum": ["Open", "In Progress", "Closed"]},
+          "customer_impact": {"enum": ["High", "Medium", "Low"]},
+          "system_area": {"enum": ["CRM", "Data Quality", "Identity", "Integration", "Reporting", "Workflow"]},
+          "duplicate_of": {"pattern": "^$|^WF-[0-9]{3}$"},
+          "missing_info_flag": {"const": false},
+          "human_review_status": {"const": "NotRequired"},
+          "validation_issue_count": {"const": 0},
+          "validation_issues": {"maxItems": 0}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"enum": ["Open", "In Progress"]}}},
+            "then": {"properties": {"assigned_team": {"minLength": 1}}}
+          },
+          {
+            "if": {"properties": {"status": {"const": "Closed"}}},
+            "then": {"properties": {"resolution_notes": {"minLength": 1}}}
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"validation_status": {"const": "Invalid"}},
+        "required": ["validation_status"]
+      },
+      "then": {
+        "properties": {
+          "human_review_status": {"const": "Required"},
+          "validation_issue_count": {"minimum": 1},
+          "validation_issues": {"minItems": 1}
+        }
+      }
+    }
+  ]
+}

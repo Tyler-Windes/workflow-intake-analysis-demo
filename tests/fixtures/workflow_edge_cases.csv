@@ -1,0 +1,8 @@
+item_id,source,submitted_date,request_type,description,reported_priority,assigned_team,status,resolution_notes,customer_impact,system_area,duplicate_of,missing_info_flag
+WF-801,email,2026-08-10,Access Issue,Synthetic known true boolean,High,Support,Open,,Medium,Reporting,,TRUE
+WF-802,form,2026-08-10,Data Quality Issue,Synthetic unknown boolean,Medium,Data,Open,,Low,CRM,,sometimes
+WF-803,chat,2026-02-30,Reporting Request,Synthetic impossible date,Low,Analytics,Open,,Low,Reporting,,false
+WF-804,api,2026-08-10,System Error,Synthetic missing owner,High,,In Progress,,High,Integration,,false
+WF-805,email,2026-08-10,Process Exception,Synthetic closed without notes,Medium,Operations,Closed,,Medium,Workflow,,false
+WF-806,form,2026-08-10,Data Quality Issue,Synthetic forward duplicate,Low,Data,Open,,Low,CRM,WF-807,false
+WF-807,form,2026-08-10,Data Quality Issue,Synthetic duplicate target,Low,Data,Open,,Low,CRM,,false

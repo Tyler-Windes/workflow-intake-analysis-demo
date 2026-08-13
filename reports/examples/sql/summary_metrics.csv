@@ -1,0 +1,2 @@
+metric_scope,total_records,total_intake_records,valid_records,invalid_records,review_required_records,duplicate_references,unresolved_high_impact_records,canonical_findings,finding_events
+all_intake_with_valid_review_split,30,30,21,9,9,3,9,17,20

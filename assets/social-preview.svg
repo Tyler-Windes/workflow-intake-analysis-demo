@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Workflow Intake Analysis Demo</title>
+  <desc id="description">A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.</desc>
+  <rect width="1200" height="630" fill="#F6F7F3"/>
+  <rect x="0" y="0" width="32" height="630" fill="#173F36"/>
+  <rect x="76" y="70" width="1048" height="490" rx="28" fill="#FFFFFF" stroke="#C7D2CC" stroke-width="2"/>
+  <rect x="116" y="112" width="164" height="42" rx="21" fill="#E5EFEA"/>
+  <text x="198" y="140" fill="#173F36" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">WORKFLOW INTAKE</text>
+  <text x="116" y="225" fill="#17211C" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Workflow Intake Analysis</text>
+  <text x="116" y="292" fill="#17211C" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Demo</text>
+  <text x="116" y="350" fill="#45534B" font-family="Arial, Helvetica, sans-serif" font-size="25">Synthetic data · reproducible analysis · human-reviewed decisions</text>
+  <line x1="116" y1="392" x2="1084" y2="392" stroke="#DCE4E0" stroke-width="2"/>
+  <g fill="#173F36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
+    <text x="116" y="448">REQUIREMENTS</text>
+    <text x="330" y="448">VALIDATION</text>
+    <text x="522" y="448">TRACEABILITY</text>
+    <text x="748" y="448">SQL</text>
+    <text x="846" y="448">LOCAL API</text>
+  </g>
+  <text x="116" y="516" fill="#45534B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">PYTHON · SQL · TRACEABILITY · LOCAL API</text>
+</svg>
