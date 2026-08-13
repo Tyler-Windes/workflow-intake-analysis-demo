@@ -1,82 +1,126 @@
-#### AI-Assisted Workflow Analysis Demo
+# Workflow Intake Analysis Demo
 
-##### Project Summary
+A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.
 
-This project works through a small, fictional workflow-intake dataset with inconsistent records, missing ownership, unclear priority labels, and incomplete closure notes.
+## Why I built it
 
-The focus is on the analysis process: identifying data-quality issues, defining clearer intake rules, documenting review steps, and producing simple reporting outputs.
+I built this project to show how I approach inconsistent operational data: define the business rules, preserve uncertainty, separate records that are ready for use from those that require review, and produce results that can be traced back to their source.
 
-##### Business Problem
+I wanted it to show that I can translate an ambiguous business problem into clear requirements, validation logic, SQL-backed analysis, tested technical outputs, and documentation that both technical and business stakeholders can use.
 
-A fictional operations team receives workflow records from multiple intake channels. The records are useful, but inconsistent. Some have missing ownership, inconsistent priority labels, duplicate indicators, vague descriptions, incomplete closure notes, and inconsistent system-area names.
+## The scenario
 
-Without a structured intake model and validation process, the team cannot reliably prioritize work, report KPIs, or identify process improvement opportunities.
+Inconsistent intake data can create false confidence. An unknown value may be silently converted into an affirmative fact, while records that still require context may be mixed into the same dataset as records that are ready for reporting.
 
-##### What Is Included
+The fictional operations team in this demo receives work through email, forms, chat, and API alerts. The 30-record synthetic sample includes nonstandard priority and system-area values, missing ownership, incomplete closure notes, duplicate-reference issues, and ambiguous information.
 
-- A fictional workflow-intake dataset
-- Cleaning and validation scripts
-- A data dictionary and JSON schema
-- SQL examples for quality checks and KPI review
-- Requirements, user stories, and acceptance criteria
-- Prompt examples for classification and validation review
-- Stakeholder and data-quality summaries
+The sample is deliberately imperfect. A record is not “fixed” just because the pipeline can normalize part of it. If the available information does not support a valid result, the record stays in a review queue with a specific finding.
 
-##### Repository Structure
+## What I decided to validate
 
-| Folder | Contents |
-|---|---|
-| `data/` | Raw and processed fictional sample data |
-| `schema/` | JSON schema and data dictionary |
-| `sql/` | Table definitions, quality checks, KPI queries, and gap-analysis queries |
-| `docs/` | Requirements, process map, current/future analysis, API data-contract notes, validation, and audit trail |
-| `prompts/` | Prompt templates and review notes |
-| `reports/` | KPI, data-quality, and stakeholder summaries |
-| `scripts/` | Cleaning and validation scripts |
+I defined rules for both individual fields and relationships across the full intake batch. The workflow checks:
 
-##### Workflow
+- required fields, item-ID format, and real calendar dates;
+- controlled values for priority, status, source, customer impact, and system area;
+- ownership for active or in-progress work;
+- resolution notes for closed work;
+- unique item IDs, self-references, and duplicate targets; and
+- consistent raw, cleaned, validated, API, and database representations.
 
-1. Raw workflow intake records are received as CSV data.
-2. Cleaning logic normalizes priority, status, and system-area values.
-3. Validation logic flags missing fields, inconsistent values, ownership gaps, duplicate indicators, and closure documentation gaps.
-4. SQL examples query the cleaned data for quality checks, KPIs, and gap analysis.
-5. Analyst documentation translates findings into requirements, user stories, acceptance criteria, process improvements, and stakeholder summaries.
-6. Prompt examples outline classification, extraction, and validation-review support.
-7. Manual review remains required before final decisions.
+One issue that stood out to me was how an unknown boolean value was handled. Converting an unclear value to true may make the record easier to process, but it also invents a fact that was not present in the source. I decided that the uncertainty needed to remain visible and the record should be routed for review instead.
 
-##### Suggested Reading Order
+That reflects how I approach analysis more broadly: I would rather preserve an honest uncertainty than create a cleaner result that cannot be supported. Values such as `false`, `no`, and `0` can safely become false. A missing or unrecognized value becomes null, produces a finding, and requires review.
 
-Start with:
+Duplicate references also require the complete batch. A target can appear later in the input and still be valid, so checking only the rows already processed would make the answer depend on file order. The validator builds the complete identity set first, then evaluates uniqueness, self-reference, and target existence.
 
-1. `docs/business_context.md`
-2. `README.md`
-3. `schema/data_dictionary.md`
-4. `reports/stakeholder_summary.md`
-5. `docs/requirements.md`
-6. `docs/user_stories.md`
-7. `docs/acceptance_criteria.md`
-8. `sql/02_data_quality_checks.sql`
-9. `docs/api_data_contract.md`
-10. `prompts/prompt_safety_notes.md`
+## How the workflow works
 
-Then inspect the scripts and outputs.
+```text
+synthetic CSV
+  -> normalization and validation
+  -> cleaned records, validated records, findings, and traceability
+  -> SQLite valid and review surfaces
+  -> named SQL exports
+  -> reconciled reports
 
-##### Run the Scripts
+local API -> the same validation core <- OpenAPI and Postman checks
+```
 
-From the repository root, run `python .\scripts\clean_workflow_data.py`, then run `python .\scripts\validate_records.py`.
+The raw sample stays unchanged. Normalization preserves both the submitted value and the selected normalized value. Validation then separates records that meet the final contract from records that need attention. Both groups remain queryable: the valid table keeps strict constraints, while the review surface preserves exceptions without pretending they are ready for reporting.
 
-Outputs:
+Together, those choices prevent the workflow from manufacturing certainty. They preserve the original information, make changes auditable, and allow reliable records to be used without hiding the records that still need judgment or additional context.
 
-- `data/processed/workflow_items_clean.csv`
-- `data/processed/workflow_items_validated.csv`
-- `reports/data_quality_findings.md`
+Each field also receives a trace row containing its source location, original value, normalized value, transformation rule, related validation rules, and output identity. Findings have stable identities independent of message wording. This makes it possible to count a business issue once while retaining the stages where it was observed.
 
-##### Limitations
+The database is generated rather than treated as source. Named SQL queries cover quality checks, summary counts, ownership and closure gaps, duplicate relationships, and controlled-value exceptions. The report generator reconciles Python outputs, SQLite contents, SQL exports, and Markdown summaries before it writes the final reports.
 
-This is a sample project using fictional sample data. It is not connected to a live ticketing system, production database, private employer system, or real customer environment.
+## Important problems I found and fixed
 
-Prompt examples are limited to classification, extraction, and validation-review support. They are not autonomous decision-making tools. Final classification, prioritization, and recommendations require manual review.
+The first version exposed several useful design problems. Unknown booleans could be interpreted too aggressively, so I replaced that behavior with an explicit null-and-review path. Duplicate checks were sensitive to row order, so I moved them to full-batch validation. A single schema blurred raw input and generated state, so I split the contracts by stage and closed them to unexpected properties.
 
-##### Project Status
+I also found that producing a report is not the same as proving it is current. A stale report can look convincing after the code or input has changed. The generated-artifact gate rebuilds the current outputs and checks the curated examples derived from them. Tests then verify the counts across the pipeline, database, SQL, reports, API, and OpenAPI contract.
 
-This repository uses fictional data to show a practical analysis workflow. It is not a production system.
+## Example results from the synthetic sample
+
+The current sample produces:
+
+| Result | Meaning |
+| --- | --- |
+| 30 intake records | Every fictional source row processed |
+| 21 valid records | Records meeting the constrained final contract |
+| 9 review-required records | Records retained with one or more findings |
+| 17 canonical findings | Distinct data-quality issues counted by stable identity |
+| 20 finding-stage events | Observations of those issues across processing stages |
+| 420 traceability rows | Field-level lineage for 30 records across 14 tracked fields |
+| 15 SQL exports | Named quality, summary, and gap queries executed |
+
+The most useful result is the separation itself: questionable records stay visible without weakening the meaning of the valid dataset.
+
+## Technology and skills used
+
+- Python 3.11, Pydantic, JSON Schema Draft 2020-12, and deterministic CSV/JSON generation
+- SQLite DDL, constraints, foreign keys, integrity checks, and named SQL reporting
+- FastAPI with a generated OpenAPI 3.1 contract
+- Local Postman collection and environment for request/response review
+- Pytest unit, integration, contract, API, SQL, and end-to-end coverage
+- Ruff formatting and linting, strict mypy, and GitHub Actions
+- Systems analysis, requirements and acceptance criteria, data-quality validation, and workflow analysis
+- SQL reconciliation, data modeling, implementation readiness, traceability, and technical/business communication
+
+The repository includes repeatable generation, lint, formatting, type, test, SQL, report, API, OpenAPI, and Postman checks. GitHub Actions repeats the deterministic generation and Python quality gates for release branches and pull requests.
+
+For a closer review, start with the [project overview](docs/project_overview.md), then use the compact guides for [requirements](docs/requirements.md), [validation and traceability](docs/validation_and_traceability.md), [architecture](docs/architecture.md), [SQL and reporting](docs/sql_and_reporting.md), and [API and testing](docs/api_and_testing.md). The [data dictionary](docs/data_dictionary.md) defines the record surfaces, and [lessons learned](docs/lessons_learned.md) explains the main tradeoffs.
+
+## How to run it
+
+Use an isolated Python 3.11 environment from the repository root:
+
+```powershell
+python -m pip install --disable-pip-version-check -r requirements.lock.txt
+python -m pip install --disable-pip-version-check --no-deps -e .
+.\scripts\run_all.ps1
+```
+
+Command Prompt users can run `scripts\run_all.cmd`. The supported sequence checks generated artifacts, runs Ruff and strict mypy, and executes the test suite.
+
+To inspect the local API:
+
+```powershell
+python -m uvicorn workflow_intake.api:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+The API provides health, single-record validation, and bounded batch validation endpoints. It intentionally binds to loopback and does not provide authentication or durable storage.
+
+## How I used AI
+
+I used AI-assisted tools to help brainstorm edge cases, draft and refactor parts of the implementation, suggest tests, and audit the code and documentation for consistency. I directed the project, defined the goals and business rules, reviewed the proposed changes and test results, checked the generated outputs, and made the final decisions.
+
+I treated AI output as working material rather than evidence. The project's technical claims are supported by reproducible code, schemas, SQL, automated tests, CI, and reconciled results that can be checked directly from the repository.
+
+## Limitations and next steps
+
+This project uses synthetic data and runs locally. It was designed as a professional-quality demonstration rather than a live production deployment. It does not claim live integrations, production authentication, enterprise-scale operations, or measured business outcomes. Human review remains necessary when a record requires context that the available data does not provide.
+
+The analysis, design, testing, documentation, and validation practices are intended to reflect the quality of work applicable to real business and implementation settings.
+
+A workflow becomes more trustworthy when uncertainty stays visible and every reported result can be traced back to its source and rule. I would add configurable rule profiles, reviewer dispositions, and testing over larger synthetic batches before developing a separate production-oriented version.
