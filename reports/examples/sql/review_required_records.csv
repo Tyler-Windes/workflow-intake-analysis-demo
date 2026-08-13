@@ -1,0 +1,10 @@
+metric_scope,source_locator,item_id,normalized_priority,system_area,missing_info_flag,validation_issue_count
+review_required,csv:row:6,WF-005,Medium,Workflow,1,2
+review_required,csv:row:7,WF-006,Low,CRM,1,1
+review_required,csv:row:8,WF-007,Low,Identity,0,1
+review_required,csv:row:12,WF-011,High,Needs Review,1,3
+review_required,csv:row:19,WF-018,High,Integration,1,1
+review_required,csv:row:20,WF-019,Medium,Identity,1,2
+review_required,csv:row:24,WF-023,Medium,Integration,0,1
+review_required,csv:row:25,WF-024,Needs Review,Needs Review,1,4
+review_required,csv:row:30,WF-029,High,Workflow,1,2
