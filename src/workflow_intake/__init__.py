@@ -2,6 +2,7 @@
 
 from .normalization import normalize_record
 from .validation import validate_records
+from .version import __version__
 
 
 def run_pipeline(*args: object, **kwargs: object) -> dict[str, object]:
@@ -33,6 +34,7 @@ def validate_workflow_batch(
 
 
 __all__ = [
+    "__version__",
     "normalize_record",
     "run_pipeline",
     "validate_records",

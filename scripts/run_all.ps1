@@ -20,6 +20,8 @@ function Invoke-NativeChecked {
     }
 }
 
+Invoke-NativeChecked -FilePath $PythonExecutable -ArgumentList @('scripts/check_release_version.py')
+Invoke-NativeChecked -FilePath $PythonExecutable -ArgumentList @('scripts/check_ci_trigger_contract.py')
 Invoke-NativeChecked -FilePath $PythonExecutable -ArgumentList @('scripts/check_generated_artifacts.py')
 Invoke-NativeChecked -FilePath $PythonExecutable -ArgumentList @('-m', 'ruff', 'check', '.')
 Invoke-NativeChecked -FilePath $PythonExecutable -ArgumentList @('-m', 'ruff', 'format', '--check', '.')

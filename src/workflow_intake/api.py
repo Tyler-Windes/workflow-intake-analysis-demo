@@ -19,6 +19,7 @@ from pydantic import (
 )
 
 from workflow_intake import validate_workflow_batch, validate_workflow_item
+from workflow_intake.version import __version__
 
 
 class ClosedModel(BaseModel):
@@ -219,7 +220,7 @@ app = FastAPI(
         "A local FastAPI interface over the same normalization and validation core "
         "used by the batch workflow."
     ),
-    version="0.3.0",
+    version=__version__,
     openapi_version="3.1.0",
     docs_url="/docs",
     redoc_url=None,

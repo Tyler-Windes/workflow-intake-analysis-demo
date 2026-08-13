@@ -4,6 +4,12 @@ cd /d "%~dp0.."
 if errorlevel 1 exit /b 1
 if not defined WORKFLOW_INTAKE_PYTHON set "WORKFLOW_INTAKE_PYTHON=python"
 
+"%WORKFLOW_INTAKE_PYTHON%" scripts\check_release_version.py
+if errorlevel 1 exit /b 1
+if not errorlevel 0 exit /b 1
+"%WORKFLOW_INTAKE_PYTHON%" scripts\check_ci_trigger_contract.py
+if errorlevel 1 exit /b 1
+if not errorlevel 0 exit /b 1
 "%WORKFLOW_INTAKE_PYTHON%" scripts\check_generated_artifacts.py
 if errorlevel 1 exit /b 1
 if not errorlevel 0 exit /b 1

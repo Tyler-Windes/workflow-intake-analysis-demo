@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- Published the first stable version of the workflow intake analysis demo.
+- Kept batch and API processing on one validation core while preserving uncertain values for review.
+- Included traceable transformations, reconciled SQL reporting, and bounded local API examples.
+- Added deterministic checks for release-version alignment and validation on merged `main` changes.
+
 ## 0.3.0
 
 - Unified batch and API validation around one normalization and rule engine.

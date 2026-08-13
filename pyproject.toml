@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "workflow-intake-analysis"
-version = "0.3.0"
+version = "1.0.0"
 description = "Python and SQL workflow for intake validation, traceability, reporting, and a local API"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
