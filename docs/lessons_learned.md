@@ -27,7 +27,3 @@ It would have been easy to implement the API as a second validator. I kept FastA
 ## Rebuild the evidence
 
 A generated report can look current when it is not. I added a check that rebuilds controlled artifacts and compares them with the repository versions, followed by reconciliation across Python, SQLite, SQL, and reports. The extra validation takes time, but it makes a passing result much more useful than a manually updated summary.
-
-## Keep uncertainty visible
-
-A workflow becomes more trustworthy when uncertainty stays visible and every reported result can be traced back to its source and rule. If I extended the project, I would add configurable rule profiles, reviewer dispositions, and testing over larger synthetic batches.

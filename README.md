@@ -2,12 +2,6 @@
 
 A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.
 
-## Why I built it
-
-I built this project to show how I approach inconsistent operational data: define the business rules, preserve uncertainty, separate records that are ready for use from those that require review, and produce results that can be traced back to their source.
-
-I wanted it to show that I can translate an ambiguous business problem into clear requirements, validation logic, SQL-backed analysis, tested technical outputs, and documentation that both technical and business stakeholders can use.
-
 ## The scenario
 
 Inconsistent intake data can create false confidence. An unknown value may be silently converted into an affirmative fact, while records that still require context may be mixed into the same dataset as records that are ready for reporting.
@@ -119,8 +113,6 @@ I treated AI output as working material rather than evidence. The project's tech
 
 ## Limitations and next steps
 
-This project uses synthetic data and runs locally. It was designed as a professional-quality demonstration rather than a live production deployment. It does not claim live integrations, production authentication, enterprise-scale operations, or measured business outcomes. Human review remains necessary when a record requires context that the available data does not provide.
+This project uses synthetic data and runs locally. It does not claim live integrations, production authentication, enterprise-scale operations, or measured business outcomes. Human review remains necessary when a record requires context that the available data does not provide.
 
-The analysis, design, testing, documentation, and validation practices are intended to reflect the quality of work applicable to real business and implementation settings.
-
-A workflow becomes more trustworthy when uncertainty stays visible and every reported result can be traced back to its source and rule. I would add configurable rule profiles, reviewer dispositions, and testing over larger synthetic batches before developing a separate production-oriented version.
+Possible extensions include configurable rule profiles, reviewer dispositions and tests with larger synthetic batches.
