@@ -1,6 +1,10 @@
 # Workflow Intake Analysis Demo
 
-A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.
+An intake request can have an owner and still lack enough information to report. This Python and SQLite demo follows a synthetic request from its original row through validation findings and into a reporting or review queue.
+
+WF-005 has two independent findings: no assigned team and an explicit missing-information flag. In the original 30-record sample, 21 records are reportable and nine need review. Assigning a team alone keeps the totals at 21 and nine. Clearing both findings moves WF-005 into reporting, giving 22 and eight. WF-007 still needs closure notes. [Compare the three runs](https://tyler-windes.com/assets/project-evidence/intake-comparison.json).
+
+The displayed WF-806/WF-807 fixture shows a reference to a target later in the file. A separate test runs the WF-911/WF-910 pair in both orders. [See the fixture](https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/fixtures/workflow_edge_cases.csv#L7-L8) and [the order checks](https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/test_core_validation.py#L136-L154). [Portfolio case](https://tyler-windes.com/projects/workflow-intake-analysis.html#order-example).
 
 ## The scenario
 
