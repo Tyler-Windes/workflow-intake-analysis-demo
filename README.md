@@ -1,8 +1,10 @@
-# Workflow Intake Analysis Demo
+# Workflow intake validation and SQL reporting
 
-An intake request can have an owner and still lack enough information to report. This Python and SQLite demo follows a synthetic request from its original row through validation findings and into a reporting or review queue.
+An assigned request can still be incomplete. I built a Python and SQL workflow that keeps original values, flags individual issues and separates validated requests from those that still need review. It checks references against the complete batch so a target can appear later in the file.
 
-WF-005 has two independent findings: no assigned team and an explicit missing-information flag. In the original 30-record sample, 21 records are reportable and nine need review. Assigning a team alone keeps the totals at 21 and nine. Clearing both findings moves WF-005 into reporting, giving 22 and eight. WF-007 still needs closure notes. [Compare the three runs](https://tyler-windes.com/assets/project-evidence/intake-comparison.json).
+## Results for the 30-record run
+
+WF-005 needed an assigned team and missing information. The first run found 21 reportable requests and nine in review. Assigning a team cleared one issue and kept the totals at 21 and nine. Supplying the missing information moved WF-005 to reporting, leaving 22 reportable and eight in review. WF-007 still needed closure notes. [Compare the three runs](https://tyler-windes.com/assets/project-evidence/intake-comparison.json).
 
 The displayed WF-806/WF-807 fixture shows a reference to a target later in the file. A separate test runs the WF-911/WF-910 pair in both orders. [See the fixture](https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/fixtures/workflow_edge_cases.csv#L7-L8) and [the order checks](https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/test_core_validation.py#L136-L154). [Portfolio case](https://tyler-windes.com/projects/workflow-intake-analysis.html#order-example).
 
