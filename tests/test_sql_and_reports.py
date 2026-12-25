@@ -89,3 +89,33 @@ def test_committed_representative_report_is_current() -> None:
     generate_reports()
 
     assert REPORT_PATHS["stakeholder"].read_bytes() == before
+
+
+def test_header_only_is_a_zero_row_report_with_a_review_note(tmp_path: Path) -> None:
+    source = ROOT / "data/raw/workflow_intake_sample.csv"
+    sample = tmp_path / "empty.csv"
+    header = source.read_text(encoding="utf-8-sig").splitlines()[0]
+    sample.write_text(header + "\n", encoding="utf-8")
+    outputs = run_pipeline(sample, tmp_path / "clean")["outputs"]
+    validated = Path(outputs["validated_csv"]["path"])
+    findings = Path(outputs["findings_csv"]["path"])
+    trace = Path(outputs["traceability_csv"]["path"])
+    db = tmp_path / "test.sqlite"
+    sql = tmp_path / "sql"
+    build_database(
+        input_path=validated, findings_path=findings, traceability_path=trace, database_path=db
+    )
+    export_sql_results(database_path=db, output_dir=sql)
+    for name in ("summary_metrics", "closure_documentation"):
+        (summary,) = _rows(sql / f"{name}.csv")
+        assert all(v == "0" for k, v in summary.items() if k != "metric_scope")
+    reports = tmp_path / "reports"
+    result = generate_reports(
+        validated_path=validated,
+        findings_path=findings,
+        traceability_path=trace,
+        sql_output_dir=sql,
+        report_dir=reports,
+    )
+    assert result["reconciliation"]["result"] == "PASS"
+    assert "Confirm the input period" in (reports / "stakeholder_summary.md").read_text()

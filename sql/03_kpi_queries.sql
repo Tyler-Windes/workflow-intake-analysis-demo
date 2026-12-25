@@ -3,11 +3,11 @@ SELECT
     'all_intake_with_valid_review_split' AS metric_scope,
     COUNT(*) AS total_records,
     COUNT(*) AS total_intake_records,
-    SUM(CASE WHEN disposition = 'Valid' THEN 1 ELSE 0 END) AS valid_records,
-    SUM(CASE WHEN disposition = 'ReviewRequired' THEN 1 ELSE 0 END) AS invalid_records,
-    SUM(CASE WHEN disposition = 'ReviewRequired' THEN 1 ELSE 0 END) AS review_required_records,
-    SUM(CASE WHEN duplicate_of IS NOT NULL THEN 1 ELSE 0 END) AS duplicate_references,
-    SUM(CASE WHEN status <> 'Closed' AND customer_impact = 'High' THEN 1 ELSE 0 END)
+    COALESCE(SUM(CASE WHEN disposition = 'Valid' THEN 1 ELSE 0 END), 0) AS valid_records,
+    COALESCE(SUM(CASE WHEN disposition = 'ReviewRequired' THEN 1 ELSE 0 END), 0) AS invalid_records,
+    COALESCE(SUM(CASE WHEN disposition = 'ReviewRequired' THEN 1 ELSE 0 END), 0) AS review_required_records,
+    COALESCE(SUM(CASE WHEN duplicate_of IS NOT NULL THEN 1 ELSE 0 END), 0) AS duplicate_references,
+    COALESCE(SUM(CASE WHEN status <> 'Closed' AND customer_impact = 'High' THEN 1 ELSE 0 END), 0)
         AS unresolved_high_impact_records,
     (SELECT COUNT(*) FROM validation_findings) AS canonical_findings,
     (SELECT coalesce(SUM(event_count), 0) FROM validation_findings) AS finding_events
@@ -41,9 +41,9 @@ ORDER BY system_area;
 SELECT
     'all_intake_closed_records' AS metric_scope,
     COUNT(*) AS closed_records,
-    SUM(CASE WHEN resolution_notes IS NOT NULL AND trim(resolution_notes) <> '' THEN 1 ELSE 0 END)
+    COALESCE(SUM(CASE WHEN resolution_notes IS NOT NULL AND trim(resolution_notes) <> '' THEN 1 ELSE 0 END), 0)
         AS closed_with_notes,
-    SUM(CASE WHEN resolution_notes IS NULL OR trim(resolution_notes) = '' THEN 1 ELSE 0 END)
+    COALESCE(SUM(CASE WHEN resolution_notes IS NULL OR trim(resolution_notes) = '' THEN 1 ELSE 0 END), 0)
         AS closed_without_notes
 FROM workflow_intake_staging
 WHERE status = 'Closed';

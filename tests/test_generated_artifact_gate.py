@@ -18,7 +18,7 @@ def _repository(tmp_path: Path, committed_value: str) -> tuple[Path, Path]:
     root = tmp_path / "repository"
     artifact = root / ARTIFACT
     artifact.parent.mkdir(parents=True)
-    artifact.write_text(committed_value, encoding="utf-8")
+    artifact.write_text(committed_value, encoding="utf-8", newline="\n")
     _git(root, "init", "--quiet")
     _git(root, "add", ARTIFACT.as_posix())
     _git(
@@ -171,3 +171,18 @@ def test_gate_reports_full_drift_when_generator_fails_outside_controlled_scope(
     assert result["result"] == "FAIL"
     assert result["reason"] == "GENERATION_COMMAND_FAILED"
     assert "failure-residue.txt" in result["drift_paths"]
+
+
+def test_gate_requires_its_own_committed_history(tmp_path: Path) -> None:
+    root = tmp_path / "export"
+    root.mkdir()
+    for scenario in ("archive", "empty repository", "nested export"):
+        if scenario == "empty repository":
+            _git(root, "init", "--quiet")
+        if scenario == "nested export":
+            parent, _ = _repository(tmp_path, "committed\n")
+            root = parent / "nested"
+            root.mkdir()
+        report = _run(root, "raise AssertionError('do not regenerate')")
+        assert report["reason"] == "GIT_BASELINE_REQUIRED"
+        assert report["result"] == "FAIL"

@@ -155,6 +155,20 @@ def run_generated_artifact_gate(
     """Run generation and prove its committed artifacts exactly match Git HEAD."""
 
     root = project_root.resolve()
+    # Exports can sit inside an unrelated repository. Check the actual root.
+    try:
+        top = _git_output(root, ["rev-parse", "--show-toplevel"]).decode().strip()
+        _git_output(root, ["rev-parse", "--verify", "HEAD^{commit}"])
+        ready = Path(top).resolve() == root
+    except (OSError, RuntimeError):
+        ready = False
+    if not ready:
+        return {
+            "result": "FAIL",
+            "reason": "GIT_BASELINE_REQUIRED",
+            "action": "Run this check at the root of a clean Git checkout with a commit.",
+            "drift_paths": [],
+        }
     expected = expected_paths if expected_paths is not None else _expected_paths()
     scans = scan_roots if scan_roots is not None else SCAN_ROOTS
     allowed_static = (
@@ -259,6 +273,8 @@ def main() -> None:
         committed_generated_paths=COMMITTED_GENERATED_PATHS,
         representative_artifacts=REPRESENTATIVE_ARTIFACTS,
     )
+    if result["reason"] == "GIT_BASELINE_REQUIRED":
+        raise SystemExit(result["action"])
     print(json.dumps(result, indent=2, sort_keys=True))
     raise SystemExit(0 if result["result"] == "PASS" else 1)
 

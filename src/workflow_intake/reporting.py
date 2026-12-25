@@ -339,9 +339,17 @@ valid constrained records or review-required records.
 """,
     )
 
-    _write_text(
-        report_paths["stakeholder"],
-        f"""# Generated Stakeholder Summary
+    if metrics["total_intake_records"] == 0:
+        _write_text(
+            report_paths["stakeholder"],
+            "# Generated Stakeholder Summary\n\n"
+            "No requests were supplied for this run. "
+            "Confirm the input period before using these totals.",
+        )
+    else:
+        _write_text(
+            report_paths["stakeholder"],
+            f"""# Generated Stakeholder Summary
 
 ## Observed result
 
@@ -360,7 +368,7 @@ The valid/review split keeps exceptions queryable without weakening final-record
 Use findings and traceability to resolve review records before treating them as decision-ready.
 
 """,
-    )
+        )
 
     outputs = [
         {
